@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Syed Builds | Building Materials Catalog</title>
 <meta name="description" content="Syed Builds: cement, paints, repair mortar, tile adhesive, putty, POP and site hardware. Pick your materials and send your order on WhatsApp." />
-<meta name="claude:search" content="Syed Builds is a building materials order catalog. Browse cement, Asian Paints, MYK Laticrete, Dr. Fixit waterproofing, putty, POP and hardware, add items to an order list, and send it on WhatsApp. Black, white and gray design with colored product cards and a 3D brick wall." />
+<meta name="claude:search" content="Syed Builds is a building materials order catalog. Browse cement, Asian Paints, MYK Laticrete, Dr. Fixit waterproofing, putty, POP and hardware, add items to an order list, and send it on WhatsApp. Black, white and gray design with colored product cards and a 3D brick wall, laid out for both phones and laptops." />
 <meta property="og:title" content="Syed Builds | Building Materials Catalog" />
 <meta property="og:description" content="Pick your materials and send your order on WhatsApp." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +34,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .b-wa:hover{background:#188a48}
 .count{background:var(--black);color:var(--white);border-radius:99px;padding:0 8px;font-size:.78rem;min-width:22px;text-align:center}
 
-.hero{position:relative;min-height:90vh;display:flex;align-items:center;padding:calc(110px + env(safe-area-inset-top,0px)) 5% 60px;color:var(--white);overflow:hidden;background:var(--black)}
+.hero{position:relative;min-height:90vh;min-height:90svh;display:flex;align-items:center;padding:calc(110px + env(safe-area-inset-top,0px)) 5% 60px;color:var(--white);overflow:hidden;background:var(--black)}
 #hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-in{position:relative;z-index:2;max-width:600px}
 .hero h1{font-family:var(--head);font-weight:800;font-size:clamp(2.8rem,7.5vw,5.6rem);line-height:.96;letter-spacing:-.035em;margin-bottom:20px}
@@ -58,7 +58,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .card{display:flex;flex-direction:column;justify-content:space-between;min-height:270px;padding:22px;border-radius:18px;background:var(--bg);color:var(--fg);border:1px solid rgba(0,0,0,.1);transition:transform .2s}
 .card:hover{transform:translateY(-4px)}
 .chip{font-size:.85rem;font-weight:500;opacity:.7;margin-bottom:10px}
-.card h3{font-family:var(--head);font-size:1.75rem;line-height:1.05;letter-spacing:-.02em;margin-bottom:4px}
+.card h3{font-family:var(--head);font-size:1.75rem;line-height:1.05;letter-spacing:-.02em;margin-bottom:4px;overflow-wrap:break-word}
 .by{font-size:.92rem;font-weight:600;opacity:.75;margin-bottom:12px}
 .desc{font-size:.95rem;opacity:.88;max-width:40ch;margin-bottom:20px}
 .add{align-self:flex-start;padding:10px 20px;border:none;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;font-size:.92rem;cursor:pointer;transition:opacity .15s}
@@ -94,7 +94,40 @@ footer .brand{display:inline-block;margin-bottom:14px}
 .fl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
 footer p{font-size:.88rem;opacity:.7}
 
-@media (max-width:620px){.nav-r .hide-s{display:none}.hero{min-height:92vh;align-items:flex-start}}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+@media (max-width:900px){.hero{min-height:84vh;min-height:84svh}}
+@media (hover:none){.card:hover{transform:none}}
+@media (max-width:620px){
+.nav-r .hide-s,.nav-r .num{display:none}
+nav{gap:8px}
+.brand{font-size:1.15rem}
+.nav-r .btn{padding:8px 13px;font-size:.85rem}
+.hero{min-height:92vh;min-height:92svh;align-items:flex-start;padding-top:calc(96px + env(safe-area-inset-top,0px))}
+.hero h1{font-size:clamp(2.3rem,11vw,3rem)}
+.hero p{font-size:1rem}
+.hero-b .btn{flex:1 1 140px}
+.wrap{padding:44px 5% 56px}
+.wrap h2{font-size:2rem}
+.tools{gap:10px}
+.search,select.search{flex:1 1 100%;max-width:none}
+.tabs{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{min-height:0;padding:14px;border-radius:14px}
+.card h3{font-size:1.1rem}
+.chip{font-size:.75rem;margin-bottom:6px}
+.by{font-size:.8rem;margin-bottom:8px}
+.desc{font-size:.82rem;margin-bottom:14px}
+.add{align-self:stretch;padding:10px 8px;font-size:.85rem;text-align:center}
+.drawer{max-width:none}
+.ctl{flex-wrap:wrap}
+.ctl select{flex:1 1 110px}
+.form input,.form textarea,.ctl input,.ctl select{font-size:16px}
+.toast{bottom:calc(18px + env(safe-area-inset-bottom,0px));max-width:90vw;text-align:center}
+footer .fl .btn{flex:1 1 100%}
+}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.drawer,.toast{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -103,7 +136,7 @@ footer p{font-size:.88rem;opacity:.7}
 <nav>
   <a href="#" class="brand">SYED<i>BUILDS</i></a>
   <div class="nav-r">
-    <a href="tel:8332082360" class="btn b-line">Call 8332082360</a>
+    <a href="tel:8332082360" class="btn b-line">Call<span class="num">&nbsp;8332082360</span></a>
     <a href="https://whatsapp.com/channel/0029VbEI8w0GehEEp7NG5g3A" target="_blank" rel="noopener" class="btn b-line hide-s">WhatsApp Channel</a>
     <button class="btn b-white" onclick="toggleDrawer()" aria-controls="drawer">Order list <span class="count" id="count">0</span></button>
   </div>
